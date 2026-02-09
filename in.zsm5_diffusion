@@ -1,0 +1,90 @@
+# ==========================================
+# 1. 初始化 (Initialization)
+# ==========================================
+units       real
+atom_style  full
+boundary    p p p
+
+# ==========================================
+# 2. 读取数据 (Read Data)
+# ==========================================
+read_data   zsm5_ethylene_full.data
+
+# ==========================================
+# 3. 分组 (Groups)
+# ==========================================
+group       gas     type 1 2
+group       zeolite type 3 4
+
+# ==========================================
+# 4. 力场参数 (Force Field)
+# ==========================================
+pair_style  lj/cut/coul/long 12.0
+kspace_style pppm 1.0e-4
+pair_modify mix geometric
+
+# --- Lennard-Jones Parameters ---
+pair_coeff  1 1 0.0760 3.550   # C_ethylene (OPLS)
+pair_coeff  2 2 0.0300 2.420   # H_ethylene (OPLS)
+pair_coeff  3 3 0.0437 0.700   # Si_zeolite (TraPPE)
+pair_coeff  4 4 0.1053 3.300   # O_zeolite  (TraPPE)
+
+# --- Topology Parameters (Ethylene) ---
+bond_style  harmonic
+bond_coeff  1 520.0 1.34
+bond_coeff  2 340.0 1.08
+
+angle_style harmonic
+angle_coeff 1 35.0 121.3
+angle_coeff 2 33.0 117.4
+
+dihedral_style opls
+dihedral_coeff 1 0.0 14.0 0.0 0.0
+
+# ==========================================
+# 5. 模拟设置与热化 (Settings & Equilibration)
+# ==========================================
+timestep    1.0
+
+# --- 核心修复：必须先定义 compute 才能使用！ ---
+compute     gas_temp gas temp
+# 让 thermo 输出显示气体温度，而不是全系统温度
+thermo_modify temp gas_temp
+
+# 输出频率设为 1000，避免拖慢速度
+thermo      1000
+thermo_style custom step temp pe ke press vol
+
+# --- 能量最小化 ---
+minimize 1.0e-4 1.0e-6 100 1000
+reset_timestep 0
+
+# --- 初始化速度 ---
+velocity    gas create 30.0 12345 dist gaussian rot yes mom yes
+
+# --- 阶段 1: 缓慢升温 (30K -> 300K) ---
+# 这里的 fix_modify 需要用到上面的 gas_temp，所以顺序很重要
+fix         1 gas nvt temp 30.0 300.0 100.0
+fix_modify  1 temp gas_temp
+
+run         20000
+
+# --- 阶段 2: 300K 平衡 ---
+fix         1 gas nvt temp 300.0 300.0 100.0
+fix_modify  1 temp gas_temp
+
+run         10000
+
+# ==========================================
+# 6. 生产运行 (Production)
+# ==========================================
+reset_timestep 0
+
+# 计算均方位移 (MSD)
+compute     myMSD gas msd
+
+# 将结果写入文件
+fix         2 gas ave/time 10 100 1000 c_myMSD[4] file diffusion_zsm5.txt
+
+# 跑 50万步 (这步会比较花时间)
+run         50000
