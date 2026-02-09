@@ -1,6 +1,6 @@
 import sys
 import numpy as np
-
+# Version 1.1: Optimized for ZSM-5 structure
 # --- 1. 参数设置 ---
 input_file = "Rank_0_Model_ZSM5_lx_20_ly_10_lz_12_epsilon_0.3920.xyz"
 output_file = "zsm5_ethylene_full.data"
