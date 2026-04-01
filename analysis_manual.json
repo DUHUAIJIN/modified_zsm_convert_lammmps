@@ -1,0 +1,20 @@
+{
+  "input_file": "diffusion_zsm5.txt",
+  "timestep_fs": 1.0,
+  "fit_selection_mode": "manual",
+  "fit_start_time_ps": 10.0,
+  "fit_end_time_ps": 40.0,
+  "fit_points": 31,
+  "total_points": 50,
+  "slope_a2_per_fs": 0.09496890524193548,
+  "intercept_a2": 101.78391733870967,
+  "diffusion_r_squared": 0.9979828117062416,
+  "diffusion_std_err": 0.0007928556430630944,
+  "diffusion_p_value": 1.2196393003709307e-40,
+  "diffusion_coefficient_m2_per_s": 1.5828150873655915e-07,
+  "alpha": 0.9760054338393793,
+  "alpha_r_squared": 0.9983027204516259,
+  "alpha_std_err": 0.0074730656655893415,
+  "alpha_p_value": 9.97164769108523e-42,
+  "classification": "正常扩散 (Fickian Diffusion)"
+}

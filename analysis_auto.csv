@@ -1,0 +1,2 @@
+﻿input_file,timestep_fs,fit_selection_mode,fit_start_time_ps,fit_end_time_ps,fit_points,total_points,slope_a2_per_fs,intercept_a2,diffusion_r_squared,diffusion_std_err,diffusion_p_value,diffusion_coefficient_m2_per_s,alpha,alpha_r_squared,alpha_std_err,alpha_p_value,classification
+diffusion_zsm5.txt,1.0,auto,1.0,50.0,50,50,0.09622028907082832,24.554694693877536,0.9974766780303199,0.0006985234623130318,5.092468669606513e-64,1.6036714845138055e-07,1.2142902802220508,0.9711761170675589,0.030194590617476303,1.2566399927615397e-38,正常扩散 (Fickian Diffusion)
